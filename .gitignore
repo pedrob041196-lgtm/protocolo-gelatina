@@ -1,0 +1,4 @@
+Ambiente de Impressão/
+node_modules/
+.DS_Store
+*.log

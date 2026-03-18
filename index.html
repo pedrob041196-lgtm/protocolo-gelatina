@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Truco de la Gelatina - Plan 30 Días</title>
+    <meta name="description"
+        content="Plan de 30 días con recetas de gelatina saludable. Funcionales, proteicas, con frutas, gourmet, calmantes y post-comida.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Pages Container -->
+        <div id="pages-container">
+            <!-- HOME PAGE -->
+            <div id="page-home" class="page active">
+                <!-- Banner -->
+                <div class="banner">
+                    <img src="banner.png" alt="Gelatinas" class="banner-img">
+                    <div class="banner-content">
+                        <h1 class="banner-title">Truco de la <span class="highlight-pink">Gelatina</span></h1>
+                        <p class="banner-subtitle">Toma 2 veces al día como postre: 1 porción antes del almuerzo y 1
+                            después de la cena.</p>
+                    </div>
+                </div>
+
+                <!-- Search Box -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="search-input" placeholder="Buscar recetas..." oninput="filterRecipes()">
+                    </div>
+                </div>
+
+                <!-- Plan 30 Card -->
+                <div class="plan-card" onclick="navigateTo('plan30')">
+                    <div class="plan-card-icon">📅</div>
+                    <div class="plan-card-info">
+                        <span class="plan-card-title">Plan 30 Días</span>
+                        <span class="plan-card-sub">Continuar · Día <span id="plan-current-day">1</span></span>
+                    </div>
+                    <div class="plan-card-progress"><span id="plan-progress-count">0</span>/30 días</div>
+                </div>
+
+                <!-- Categories -->
+                <div class="section-title">Categorías</div>
+                <div class="categories-grid" id="categories-grid">
+                    <!-- Filled by JS -->
+                </div>
+
+                <!-- Recetas Destacadas -->
+                <div class="section-title" id="recipes-section-title">Todas las Recetas</div>
+                <div class="recipes-grid" id="recipes-grid">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+            <!-- RECIPE DETAIL PAGE -->
+            <div id="page-recipe" class="page">
+                <div class="recipe-detail" id="recipe-detail">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+            <!-- PLAN 30 PAGE -->
+            <div id="page-plan30" class="page">
+                <div class="plan30-container">
+                    <div class="plan30-header">
+                        <h2>📅 Plan 30 Días</h2>
+                        <p class="plan30-progress"><span id="plan30-completed">0</span>/30 días completados</p>
+                    </div>
+                    <div class="plan30-tip">
+                        Toma 2 veces al día como postre: 1 porción antes del almuerzo y 1 porción después de la cena.
+                    </div>
+                    <div class="plan30-day-nav">
+                        <button class="nav-arrow" onclick="changePlanDay(-1)">‹</button>
+                        <span class="day-label" id="plan30-day-label">Día 1</span>
+                        <button class="nav-arrow" onclick="changePlanDay(1)">›</button>
+                    </div>
+                    <div class="plan30-calendar" id="plan30-calendar">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div class="plan30-recipe-card" id="plan30-recipe-card">
+                        <!-- Filled by JS -->
+                    </div>
+                    <button class="mark-done-btn" id="mark-done-btn" onclick="toggleDayDone()">
+                        Marcar como Hecho
+                    </button>
+                    <div class="portion-buttons">
+                        <button class="portion-btn" id="portion1-btn" onclick="togglePortion(1)">
+                            <span class="portion-emoji">🌞</span>
+                            <span class="portion-label">Porción 1</span>
+                            <span class="portion-sub">Antes del almuerzo</span>
+                        </button>
+                        <button class="portion-btn" id="portion2-btn" onclick="togglePortion(2)">
+                            <span class="portion-emoji">🌙</span>
+                            <span class="portion-label">Porción 2</span>
+                            <span class="portion-sub">Después de la cena</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SHOPPING PAGE -->
+            <div id="page-shopping" class="page">
+                <div class="shopping-container">
+                    <h2>🛒 Lista de Compras</h2>
+                    <p class="shopping-subtitle">Ingredientes agrupados por semana del plan</p>
+                    <div class="week-tabs" id="week-tabs">
+                        <button class="week-tab active" onclick="selectWeek(1)">Semana 1</button>
+                        <button class="week-tab" onclick="selectWeek(2)">Semana 2</button>
+                        <button class="week-tab" onclick="selectWeek(3)">Semana 3</button>
+                        <button class="week-tab" onclick="selectWeek(4)">Semana 4</button>
+                    </div>
+                    <div class="shopping-list" id="shopping-list">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAVORITES PAGE -->
+            <div id="page-favorites" class="page">
+                <div class="favorites-container">
+                    <h2>❤️ Favoritos</h2>
+                    <p class="favorites-subtitle">Tus recetas guardadas</p>
+                    <div class="recipes-grid" id="favorites-grid">
+                        <!-- Filled by JS -->
+                    </div>
+                    <div class="empty-state" id="favorites-empty">
+                        <span class="empty-icon">💝</span>
+                        <p>Aún no tienes recetas favoritas.</p>
+                        <p class="empty-sub">Toca el corazón en cualquier receta para guardarla aquí.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav" id="bottom-nav">
+            <button class="nav-item active" onclick="navigateTo('home')" id="nav-home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Inicio</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('home'); document.getElementById('search-input').focus();"
+                id="nav-search">
+                <span class="nav-icon">🔍</span>
+                <span class="nav-label">Buscar</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('plan30')" id="nav-plan30">
+                <span class="nav-icon">📅</span>
+                <span class="nav-label">Plan 30</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('shopping')" id="nav-shopping">
+                <span class="nav-icon">🛒</span>
+                <span class="nav-label">Compras</span>
+            </button>
+            <button class="nav-item" onclick="navigateTo('favorites')" id="nav-favorites">
+                <span class="nav-icon">❤️</span>
+                <span class="nav-label">Favoritos</span>
+            </button>
+        </nav>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
